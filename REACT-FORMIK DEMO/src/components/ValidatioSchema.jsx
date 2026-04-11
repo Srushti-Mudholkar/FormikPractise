@@ -1,9 +1,9 @@
-import {z} from 'zod';
+import * as y from 'yup';
 
-const validationSchema = z.object({
-    name : z.string(),
-    email : z.email({message : 'Invalid email format'}),
-    channel : z.string()
+const validationSchema = y.object({
+    name : y.string().required('Required'),
+    email : y.string().email('Invalid email format').required('Required'),
+    channel : y.string().required('Required')
 })
 
 export default validationSchema;
